@@ -1,0 +1,86 @@
+@use './variables.scss' as *;
+@use './mixins.scss' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    sans-serif;
+  background-color: $bg-color;
+  color: $text-primary;
+  line-height: $line-height-base;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(50px + env(safe-area-inset-bottom));
+  position: relative;
+
+  &--no-tab {
+    padding-bottom: 0;
+  }
+}
+
+.card {
+  @include card;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  backdrop-filter: blur(10px);
+
+  &--no-padding {
+    padding: 0;
+  }
+}
+
+.page-shell {
+  padding: $spacing-lg;
+}
+
+.page-header {
+  margin-bottom: $spacing-lg;
+
+  &__eyebrow {
+    font-size: $font-size-small;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $primary-color;
+    margin-bottom: $spacing-xs;
+  }
+
+  &__title {
+    font-family: 'Georgia', 'Times New Roman', 'Songti SC', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__desc {
+    color: $text-secondary;
+  }
+}

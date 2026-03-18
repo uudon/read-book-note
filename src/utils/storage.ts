@@ -1,0 +1,13 @@
+export function readStorage<T>(key: string, fallback: T): T {
+  try {
+    const value = localStorage.getItem(key)
+    return value ? (JSON.parse(value) as T) : fallback
+  } catch (error) {
+    console.warn(`Failed to read storage key: ${key}`, error)
+    return fallback
+  }
+}
+
+export function writeStorage<T>(key: string, value: T) {
+  localStorage.setItem(key, JSON.stringify(value))
+}

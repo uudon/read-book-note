@@ -1,0 +1,141 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  openid    String   @unique
+  unionid   String?
+  nickname  String
+  avatar    String
+  gender    Int      @default(0)
+  bio       String?
+  status    Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  notes      Note[]
+  comments   Comment[]
+  likes      Like[]
+  favorites  Favorite[]
+  views      View[]
+
+  @@map("users")
+}
+
+model Note {
+  id            String    @id @default(uuid())
+  userId        String
+  cover         String
+  bookName      String
+  author        String
+  publisher     String?
+  publishDate   DateTime?
+  isbn          String?
+  summary       String?
+  thought       String
+  tags          String?    // JSON string
+  likeCount     Int        @default(0)
+  commentCount  Int        @default(0)
+  viewCount     Int        @default(0)
+  favoriteCount Int        @default(0)
+  status        Int        @default(1)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  excerpts   Excerpt[]
+  comments   Comment[]
+  likes      Like[]
+  favorites  Favorite[]
+  views      View[]
+
+  @@index([userId])
+  @@index([bookName])
+  @@index([author])
+  @@index([likeCount])
+  @@index([createdAt])
+  @@map("notes")
+}
+
+model Excerpt {
+  id        String   @id @default(uuid())
+  noteId    String
+  content   String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+  @@map("excerpts")
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  noteId    String
+  userId    String
+  content   String
+  status    Int      @default(1)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
+model Like {
+  id         String   @id @default(uuid())
+  userId     String
+  targetId   String
+  targetType Int      @default(1)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  note Note @relation(fields: [targetId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, targetId, targetType])
+  @@index([targetId])
+  @@map("likes")
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  userId    String
+  noteId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, noteId])
+  @@index([noteId])
+  @@map("favorites")
+}
+
+model View {
+  id        String   @id @default(uuid())
+  noteId    String
+  userId    String?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([noteId])
+  @@index([userId])
+  @@index([createdAt])
+  @@map("views")
+}

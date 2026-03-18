@@ -1,0 +1,58 @@
+$primary-color: #9d5d2f;
+$primary-light: #d9ab70;
+$primary-dark: #7f4823;
+
+$bg-color: #f7efe3;
+$card-bg: rgba(255, 255, 255, 0.9);
+
+$text-primary: #35251a;
+$text-secondary: #786150;
+$text-tertiary: #b49e8d;
+$text-disabled: #d8cbbf;
+
+$border-color: #eadfce;
+$divider-color: #f1e7da;
+
+$success-color: #4f8a5b;
+$warning-color: #e3a14b;
+$danger-color: #d86a55;
+$info-color: #7b9acc;
+
+$font-size-large: 20px;
+$font-size-medium: 16px;
+$font-size-base: 14px;
+$font-size-small: 12px;
+$font-size-mini: 11px;
+
+$line-height-large: 28px;
+$line-height-medium: 24px;
+$line-height-base: 22px;
+$line-height-small: 20px;
+
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 12px;
+$spacing-lg: 16px;
+$spacing-xl: 20px;
+$spacing-xxl: 24px;
+
+$border-radius-sm: 8px;
+$border-radius-md: 12px;
+$border-radius-lg: 20px;
+$border-radius-xl: 28px;
+$border-radius-round: 50%;
+
+$shadow-sm: 0 10px 24px rgba(91, 60, 29, 0.06);
+$shadow-md: 0 18px 36px rgba(91, 60, 29, 0.08);
+$shadow-lg: 0 24px 48px rgba(91, 60, 29, 0.12);
+
+$screen-xs: 320px;
+$screen-sm: 375px;
+$screen-md: 414px;
+$screen-lg: 768px;
+
+$safe-area-inset-bottom: env(safe-area-inset-bottom);
+$safe-area-inset-top: env(safe-area-inset-top);
+
+$transition-base: all 0.3s ease;
+$transition-fast: all 0.15s ease;

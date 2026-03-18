@@ -1,0 +1,47 @@
+{
+  "name": "read-book-note-h5",
+  "version": "1.0.0",
+  "description": "看书笔记 - 读书心得分享平台",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
+    "format": "prettier --write src/"
+  },
+  "dependencies": {
+    "@vueuse/core": "^10.7.2",
+    "axios": "^1.6.5",
+    "dayjs": "^1.11.10",
+    "markdown-it": "^14.0.0",
+    "pinia": "^2.1.7",
+    "vant": "^4.8.6",
+    "vue": "^3.4.21",
+    "vue-router": "^4.2.5"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^13.0.7",
+    "@types/node": "^20.11.5",
+    "@typescript-eslint/eslint-plugin": "^6.19.1",
+    "@typescript-eslint/parser": "^6.19.1",
+    "@vitejs/plugin-vue": "^5.0.4",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vue": "^9.20.1",
+    "postcss-px-to-viewport": "^1.1.1",
+    "prettier": "^3.2.4",
+    "sass": "^1.70.0",
+    "typescript": "^5.3.3",
+    "vconsole": "^3.15.1",
+    "vite": "^5.0.12",
+    "vue-tsc": "^1.8.27"
+  },
+  "browserslist": [
+    "iOS >= 10",
+    "Android >= 5",
+    "last 2 versions",
+    "> 0.2%",
+    "not dead"
+  ]
+}
